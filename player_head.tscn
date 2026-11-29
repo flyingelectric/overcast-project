@@ -9,6 +9,7 @@ size = Vector2(54, 34)
 [node name="playerHead" type="CharacterBody2D" unique_id=1492368312]
 collision_mask = 14
 script = ExtResource("1_2weuv")
+Part_to_Connect = 5
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=880801594]
 process_callback = 0

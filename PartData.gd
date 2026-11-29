@@ -7,6 +7,7 @@ enum part_list {
 	ROCKETS,
 	LEFT_ARM,
 	RIGHT_ARM,
+	HEAD
 }
 
 
@@ -36,8 +37,12 @@ const INFO: Dictionary = {
 	},
 	
 	part_list.RIGHT_ARM: {
-		"name": "right_arm",
+		"name": "right arm",
 		"description": "There it is!",
 		"icon": preload("res://robot ref sheet/robot ref sheet(arm 2) _0001.png")
+	},
+	
+	part_list.HEAD: {
+		"name": "your head",
 	}
 }

@@ -53,7 +53,7 @@ func get_player_speed():
 
 func _physics_process(delta: float) -> void:
 	collision_shape_2d.disabled = inUse
-	$HitBox.disabled = not inUse
+	$HitBox.disabled = true
 	
 	if Input.is_action_just_pressed("connect_part") && inUse: _dismount()
 	
@@ -91,11 +91,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
+	pass
 	if body.is_in_group("bodies"):
 		body.inUse = false
 		sprite_2d.flip_h = body.sprite_2d.flip_h
 		
-		call_deferred("do_ride", body)
+		call_deferred("_mount", body)
 		
 		var new_connect_screen = part_connect_screen_preload.instantiate()
 		new_connect_screen.part_to_show = Part_to_Connect
@@ -109,6 +110,7 @@ func do_ride(rider):
 func _mount(mount):
 	reparent(mount.leg_container)
 	global_position = mount.leg_position.global_position
+	inUse = true
 
 func _dismount():
 	inUse = false
@@ -116,8 +118,9 @@ func _dismount():
 	sprite_2d.flip_h = false
 	body_container.scale.x = 1
 	
-	var player = body_container.get_children()[0]
-	player.reparent(get_tree().current_scene)
+	var player = get_parent().get_parent()
+	reparent(get_tree().current_scene)
 	player.inUse = true
-	
 	player.position.x -= 75
+	
+	

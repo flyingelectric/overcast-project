@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@export var Part_to_Connect: PartData.part_list
+
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
